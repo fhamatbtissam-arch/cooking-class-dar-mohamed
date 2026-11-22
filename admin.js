@@ -1,4 +1,3 @@
-
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL = "https://fbvhigcgcmyhznclukov.supabase.co";
@@ -140,15 +139,86 @@ async function loadBookings() {
 
   area.querySelectorAll("[data-booking]").forEach(select => {
     select.onchange = async () => {
+      const booking = data.find(b => String(b.id) === select.dataset.booking);
+      const newStatus = select.value;
+      let whatsappWindow = null;
+
+      // نفتح نافذة فارغة مباشرة من ضغطة المستخدم حتى لا يمنع المتصفح واتساب.
+      if (newStatus === "confirmed") {
+        whatsappWindow = window.open("about:blank", "_blank");
+      }
+
+      select.disabled = true;
+
       const { error } = await supabase
         .from("bookings")
-        .update({ status: select.value })
+        .update({ status: newStatus })
         .eq("id", select.dataset.booking);
 
-      if (error) alert("خطأ: " + error.message);
-      else alert("تم تحديث حالة الحجز.");
+      select.disabled = false;
+
+      if (error) {
+        if (whatsappWindow) whatsappWindow.close();
+        alert("خطأ: " + error.message);
+        return;
+      }
+
+      alert("تم تحديث حالة الحجز.");
+
+      if (newStatus === "confirmed" && booking) {
+        const phone = normalizePhoneForWhatsApp(booking.phone);
+
+        if (!phone) {
+          if (whatsappWindow) whatsappWindow.close();
+          alert("تم قبول الحجز، ولكن رقم هاتف الزبون غير صالح أو غير موجود.");
+          return;
+        }
+
+        const customerName = booking.customer_name || "";
+        const bookingDate = booking.booking_date || "";
+        const guests = booking.guests || "";
+
+        const whatsappMessage =
+          `مرحباً ${customerName}، يسعدنا إخبارك أن حجزك مع Dar Mohamed قد تم تأكيده بنجاح.
+
+` +
+          `تاريخ الحجز: ${bookingDate}
+` +
+          `عدد الأشخاص: ${guests}
+
+` +
+          `شكراً لاختياركم Dar Mohamed!`;
+
+        const whatsappUrl =
+          `https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`;
+
+        if (whatsappWindow) {
+          whatsappWindow.location.href = whatsappUrl;
+        } else {
+          alert("المتصفح منع فتح واتساب تلقائياً. غادي نفتح الرابط فهاد الصفحة.");
+          window.location.href = whatsappUrl;
+        }
+      }
     };
   });
+}
+
+// تحويل رقم الهاتف إلى الصيغة الدولية التي يحتاجها WhatsApp.
+function normalizePhoneForWhatsApp(value) {
+  let phone = String(value || "").replace(/\D/g, "");
+
+  if (!phone) return "";
+  if (phone.startsWith("00")) phone = phone.slice(2);
+
+  // أرقام المغرب المحلية مثل 06XXXXXXXX أو 07XXXXXXXX.
+  if (phone.startsWith("0")) {
+    phone = "212" + phone.slice(1);
+  } else if (phone.length === 9 && !phone.startsWith("212")) {
+    phone = "212" + phone;
+  }
+
+  // WhatsApp يحتاج أرقاماً فقط وبصيغة دولية.
+  return phone.length >= 10 ? phone : "";
 }
 
 /* المنتجات */
