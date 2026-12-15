@@ -25,6 +25,23 @@
 
   <title>Moroccan Cooking Class in Fes | Cooking with Dar Mohamed</title>
 
+  <!-- Remove ChatGPT tracking parameter from the address bar -->
+  <script>
+    (function () {
+      const url = new URL(window.location.href);
+
+      if (url.searchParams.get("utm_source") === "chatgpt.com") {
+        url.searchParams.delete("utm_source");
+
+        history.replaceState(
+          history.state,
+          document.title,
+          url.pathname + url.search + url.hash
+        );
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
