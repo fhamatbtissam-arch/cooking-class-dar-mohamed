@@ -4,9 +4,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>إدارة Dar Mohamed</title>
+
+  <!-- حذف إضافة ChatGPT من الرابط -->
+  <script>
+    (function () {
+      const url = new URL(window.location.href);
+
+      if (url.searchParams.get("utm_source") === "chatgpt.com") {
+        url.searchParams.delete("utm_source");
+
+        history.replaceState(
+          {},
+          document.title,
+          url.pathname + url.search + url.hash
+        );
+      }
+    })();
+  </script>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
@@ -14,6 +36,7 @@
       color: #20352c;
       padding: 25px;
     }
+
     .container {
       max-width: 430px;
       margin: 55px auto;
@@ -22,9 +45,22 @@
       border-radius: 15px;
       box-shadow: 0 5px 25px #00000012;
     }
-    h1 { text-align: center; color: #244d39; }
-    p { text-align: center; color: #777; }
-    label { display: block; margin: 18px 0 7px; }
+
+    h1 {
+      text-align: center;
+      color: #244d39;
+    }
+
+    p {
+      text-align: center;
+      color: #777;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 7px;
+    }
+
     input {
       width: 100%;
       padding: 13px;
@@ -32,6 +68,7 @@
       border-radius: 8px;
       font-size: 16px;
     }
+
     button {
       width: 100%;
       margin-top: 22px;
@@ -43,9 +80,14 @@
       font-size: 16px;
       cursor: pointer;
     }
-    #message { margin-top: 15px; font-size: 14px; }
+
+    #message {
+      margin-top: 15px;
+      font-size: 14px;
+    }
   </style>
 </head>
+
 <body>
   <div class="container">
     <h1>Dar Mohamed</h1>
@@ -53,12 +95,22 @@
 
     <form id="loginForm">
       <label for="email">البريد الإلكتروني</label>
-      <input id="email" type="email" required
-        placeholder="البريد الإلكتروني">
+
+      <input
+        id="email"
+        type="email"
+        required
+        placeholder="البريد الإلكتروني"
+      >
 
       <label for="password">كلمة المرور</label>
-      <input id="password" type="password" required
-        placeholder="كلمة المرور">
+
+      <input
+        id="password"
+        type="password"
+        required
+        placeholder="كلمة المرور"
+      >
 
       <button type="submit">تسجيل الدخول</button>
     </form>
