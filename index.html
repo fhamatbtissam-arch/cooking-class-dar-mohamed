@@ -190,17 +190,121 @@
         grid-column: 1;
       }
     }
+
+    /* Temporary New Year 2027 celebration strip */
+    #dm-newyear-banner {
+      position: relative;
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 11px 44px;
+      text-align: center;
+      color: #f7f1e5;
+      background: linear-gradient(105deg, #173f32, #24543d, #173f32);
+      border-bottom: 1px solid #d7b56d;
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+
+    #dm-newyear-banner .dm-newyear-star {
+      color: #e5c47b;
+      font-size: 17px;
+      animation: dmNewYearGlow 2.4s ease-in-out infinite alternate;
+    }
+
+    #dm-newyear-banner .dm-newyear-copy {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: .2px;
+    }
+
+    #dm-newyear-banner .dm-newyear-copy strong {
+      color: #e5c47b;
+      letter-spacing: 1.5px;
+      margin: 0 5px;
+    }
+
+    #dm-newyear-banner .dm-newyear-close {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      padding: 2px 7px;
+      border: 0;
+      background: transparent;
+      color: #e5c47b;
+      font: inherit;
+      font-size: 23px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    #dm-newyear-banner .dm-newyear-close:hover {
+      color: #fff;
+    }
+
+    @keyframes dmNewYearGlow {
+      from { opacity: .55; transform: scale(.92); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+
+    @media (max-width: 600px) {
+      #dm-newyear-banner {
+        gap: 7px;
+        padding: 10px 38px 10px 12px;
+      }
+
+      #dm-newyear-banner .dm-newyear-copy {
+        font-size: 11px;
+      }
+
+      #dm-newyear-banner .dm-newyear-copy strong {
+        display: block;
+        margin: 2px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #dm-newyear-banner .dm-newyear-star {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
 <body>
 
+<div id="dm-newyear-banner" role="status">
+  <span class="dm-newyear-star" aria-hidden="true">✦</span>
+
+  <p class="dm-newyear-copy">
+    <strong>HAPPY NEW YEAR 2027</strong>
+    <span id="dm-newyear-message">
+      Celebrate the New Year with an authentic Moroccan cooking experience.
+    </span>
+  </p>
+
+  <span class="dm-newyear-star" aria-hidden="true">✧</span>
+
+  <button
+    class="dm-newyear-close"
+    type="button"
+    aria-label="Close celebration banner"
+    onclick="document.getElementById('dm-newyear-banner').remove()">
+    ×
+  </button>
+</div>
+
 <header class="site-header">
   <a class="brand" href="#home" aria-label="Cooking Class with Dar Mohamed home">
     <span class="brand-mark">م</span>
+
     <span class="brand-name">
       Cooking Class
       <small>with Dar Mohamed</small>
+
       <small class="meta-verification">
         <span class="meta-check">✓</span>
         Verified par Meta Console
@@ -224,7 +328,9 @@
       <option value="ar">AR</option>
     </select>
 
-    <a class="button button-small" href="#booking" data-i18n="book">Book now</a>
+    <a class="button button-small" href="#booking" data-i18n="book">
+      Book now
+    </a>
   </div>
 </header>
 
@@ -239,33 +345,50 @@
 
     <div class="hero-content">
       <p class="eyebrow" data-i18n="heroEyebrow">FES · MOROCCO</p>
-      <h1 data-i18n="heroTitle">Discover the art of Moroccan cooking</h1>
+
+      <h1 data-i18n="heroTitle">
+        Discover the art of Moroccan cooking
+      </h1>
 
       <p class="hero-copy" data-i18n="heroText">
         Cook, taste and experience Morocco with Mohamed — your cooking class, your choice.
       </p>
 
       <div class="hero-buttons">
-        <a class="button" href="#booking" data-i18n="bookExperience">Book your experience</a>
-        <a class="button button-ghost" href="#experience" data-i18n="discover">Discover the experience</a>
+        <a class="button" href="#booking" data-i18n="bookExperience">
+          Book your experience
+        </a>
+
+        <a class="button button-ghost" href="#experience" data-i18n="discover">
+          Discover the experience
+        </a>
       </div>
     </div>
 
     <div class="hero-note">
       <span>✦</span>
-      <span data-i18n="heroNote">Authentic food · Local culture · Personal experience</span>
+      <span data-i18n="heroNote">
+        Authentic food · Local culture · Personal experience
+      </span>
     </div>
   </section>
 
   <section class="intro section-wrap" id="about">
     <div class="intro-image">
       <img src="IMG-20261117-WA0028.jpg" alt="Mohamed cooking with a guest">
-      <span class="image-caption" data-i18n="caption">A shared moment in the kitchen</span>
+      <span class="image-caption" data-i18n="caption">
+        A shared moment in the kitchen
+      </span>
     </div>
 
     <div class="intro-text">
-      <p class="eyebrow" data-i18n="welcome">WELCOME TO MY KITCHEN</p>
-      <h2 data-i18n="introTitle">A taste of Morocco, made together</h2>
+      <p class="eyebrow" data-i18n="welcome">
+        WELCOME TO MY KITCHEN
+      </p>
+
+      <h2 data-i18n="introTitle">
+        A taste of Morocco, made together
+      </h2>
 
       <p data-i18n="introText">
         Join Mohamed in Fes for a warm, hands-on introduction to Moroccan cuisine. Choose the dishes you would love to learn, discover local ingredients and enjoy the pleasure of cooking together.
@@ -280,19 +403,31 @@
   <section class="experience-section" id="experience">
     <div class="section-wrap">
       <div class="section-heading">
-        <p class="eyebrow" data-i18n="yourExperience">YOUR EXPERIENCE</p>
-        <h2 data-i18n="experienceTitle">More than a cooking class</h2>
+        <p class="eyebrow" data-i18n="yourExperience">
+          YOUR EXPERIENCE
+        </p>
+
+        <h2 data-i18n="experienceTitle">
+          More than a cooking class
+        </h2>
+
         <p data-i18n="experienceIntro">
           A personal Moroccan food experience, shaped around your interests and your time.
         </p>
       </div>
 
       <div class="feature-grid">
+
         <article class="feature-card">
           <img src="IMG-20261117-WA0025.jpg" alt="Preparing fresh Moroccan ingredients">
+
           <div>
             <span class="feature-number">01</span>
-            <h3 data-i18n="feature1Title">Choose your dishes</h3>
+
+            <h3 data-i18n="feature1Title">
+              Choose your dishes
+            </h3>
+
             <p data-i18n="feature1Text">
               Learn to prepare Moroccan dishes of your choice, from traditional favourites to recipes you are curious about.
             </p>
@@ -301,63 +436,105 @@
 
         <article class="feature-card">
           <img src="IMG-20261117-WA0030.jpg" alt="Traditional market in the medina of Fes">
+
           <div>
             <span class="feature-number">02</span>
-            <h3 data-i18n="feature2Title">Explore the local market</h3>
+
+            <h3 data-i18n="feature2Title">
+              Explore the local market
+            </h3>
+
             <p data-i18n="feature2Text">
               If you wish, join Mohamed to shop for ingredients and discover the sights, smells and flavours of a Moroccan souk.
             </p>
-            <span class="optional" data-i18n="optional">Optional activity</span>
+
+            <span class="optional" data-i18n="optional">
+              Optional activity
+            </span>
           </div>
         </article>
 
         <article class="feature-card">
           <img src="IMG-20261117-WA0021.jpg" alt="Guests enjoying Moroccan food">
+
           <div>
             <span class="feature-number">03</span>
-            <h3 data-i18n="feature3Title">Cook side by side</h3>
+
+            <h3 data-i18n="feature3Title">
+              Cook side by side
+            </h3>
+
             <p data-i18n="feature3Text">
               Get involved, learn practical techniques and discover the stories behind Moroccan food.
             </p>
           </div>
         </article>
+
       </div>
     </div>
   </section>
 
   <section class="products-section section-wrap" id="products">
     <div class="section-heading">
-      <p class="eyebrow" data-i18n="productsEyebrow">OUR SELECTION</p>
-      <h2 data-i18n="productsTitle">Our Products</h2>
-      <p data-i18n="productsIntro">Discover our selection of Moroccan products.</p>
+      <p class="eyebrow" data-i18n="productsEyebrow">
+        OUR SELECTION
+      </p>
+
+      <h2 data-i18n="productsTitle">
+        Our Products
+      </h2>
+
+      <p data-i18n="productsIntro">
+        Discover our selection of Moroccan products.
+      </p>
     </div>
 
     <div id="products-list" class="products-grid">
-      <p data-i18n="productsLoading">Loading products...</p>
+      <p data-i18n="productsLoading">
+        Loading products...
+      </p>
     </div>
   </section>
 
   <section class="videos-section section-wrap" id="videos">
     <div class="section-heading">
-      <p class="eyebrow" data-i18n="videosEyebrow">WATCH & DISCOVER</p>
-      <h2 data-i18n="videosTitle">Our Videos</h2>
-      <p data-i18n="videosIntro">Discover Moroccan cooking through our videos.</p>
+      <p class="eyebrow" data-i18n="videosEyebrow">
+        WATCH & DISCOVER
+      </p>
+
+      <h2 data-i18n="videosTitle">
+        Our Videos
+      </h2>
+
+      <p data-i18n="videosIntro">
+        Discover Moroccan cooking through our videos.
+      </p>
     </div>
 
     <div id="videos-list" class="videos-grid">
-      <p data-i18n="videosLoading">Loading videos...</p>
+      <p data-i18n="videosLoading">
+        Loading videos...
+      </p>
     </div>
   </section>
 
   <section class="quote-band">
-    <p data-i18n="quote">“The best way to discover a culture is through its food.”</p>
+    <p data-i18n="quote">
+      “The best way to discover a culture is through its food.”
+    </p>
+
     <span>— Dar Mohamed</span>
   </section>
 
   <section class="gallery section-wrap" id="gallery">
     <div class="section-heading">
-      <p class="eyebrow" data-i18n="moments">MOMENTS TO SHARE</p>
-      <h2 data-i18n="galleryTitle">Inside the Moroccan kitchen</h2>
+      <p class="eyebrow" data-i18n="moments">
+        MOMENTS TO SHARE
+      </p>
+
+      <h2 data-i18n="galleryTitle">
+        Inside the Moroccan kitchen
+      </h2>
     </div>
 
     <div class="gallery-grid">
@@ -370,50 +547,103 @@
 
   <section class="personalize">
     <div class="personalize-inner">
-      <p class="eyebrow" data-i18n="madeForYou">MADE FOR YOU</p>
-      <h2 data-i18n="personalTitle">Your time. Your menu. Your experience.</h2>
+      <p class="eyebrow" data-i18n="madeForYou">
+        MADE FOR YOU
+      </p>
+
+      <h2 data-i18n="personalTitle">
+        Your time. Your menu. Your experience.
+      </h2>
 
       <p data-i18n="personalText">
         The class duration is flexible and arranged according to your request. The price depends on the duration and is personally set by Mohamed. Contact him to discuss your ideal experience and receive a quote.
       </p>
 
-      <a class="button" href="#booking" data-i18n="askPrice">Ask Mohamed for a quote</a>
+      <a class="button" href="#booking" data-i18n="askPrice">
+        Ask Mohamed for a quote
+      </a>
     </div>
   </section>
 
   <!-- BOOKING FORM -->
   <section class="booking-section" id="booking">
     <div class="booking-inner">
+
       <div class="booking-heading">
-        <p class="eyebrow" data-i18n="bookingEyebrow">BOOK YOUR EXPERIENCE</p>
-        <h2 data-i18n="bookingTitle">Make a Reservation</h2>
-        <p data-i18n="bookingIntro">Fill in the form and Mohamed will contact you to confirm your booking.</p>
+        <p class="eyebrow" data-i18n="bookingEyebrow">
+          BOOK YOUR EXPERIENCE
+        </p>
+
+        <h2 data-i18n="bookingTitle">
+          Make a Reservation
+        </h2>
+
+        <p data-i18n="bookingIntro">
+          Fill in the form and Mohamed will contact you to confirm your booking.
+        </p>
       </div>
 
       <form id="bookingForm" class="booking-form">
 
         <div class="booking-field">
-          <label for="bookingName" data-i18n="bookingName">Full name</label>
-          <input id="bookingName" name="customer_name" type="text" autocomplete="name" required maxlength="100">
+          <label for="bookingName" data-i18n="bookingName">
+            Full name
+          </label>
+
+          <input
+            id="bookingName"
+            name="customer_name"
+            type="text"
+            autocomplete="name"
+            required
+            maxlength="100">
         </div>
 
         <div class="booking-field">
-          <label for="bookingEmail" data-i18n="bookingEmail">Email address</label>
-          <input id="bookingEmail" name="email" type="email" autocomplete="email" required maxlength="150">
+          <label for="bookingEmail" data-i18n="bookingEmail">
+            Email address
+          </label>
+
+          <input
+            id="bookingEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="150">
         </div>
 
         <div class="booking-field">
-          <label for="bookingPhone" data-i18n="bookingPhone">Phone / WhatsApp</label>
-          <input id="bookingPhone" name="phone" type="tel" autocomplete="tel" required maxlength="30">
+          <label for="bookingPhone" data-i18n="bookingPhone">
+            Phone / WhatsApp
+          </label>
+
+          <input
+            id="bookingPhone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+            maxlength="30">
         </div>
 
         <div class="booking-field">
-          <label for="bookingDate" data-i18n="bookingDate">Preferred date</label>
-          <input id="bookingDate" name="booking_date" type="date" required>
+          <label for="bookingDate" data-i18n="bookingDate">
+            Preferred date
+          </label>
+
+          <input
+            id="bookingDate"
+            name="booking_date"
+            type="date"
+            required>
         </div>
 
         <div class="booking-field">
-          <label for="bookingGuests" data-i18n="bookingGuests">Number of guests</label>
+          <label for="bookingGuests" data-i18n="bookingGuests">
+            Number of guests
+          </label>
+
           <select id="bookingGuests" name="guests" required>
             <option value="1">1</option>
             <option value="2" selected>2</option>
@@ -429,34 +659,57 @@
         </div>
 
         <div class="booking-field full">
-          <label for="bookingMessageText" data-i18n="bookingNote">Message (optional)</label>
-          <textarea id="bookingMessageText" name="message" maxlength="1000" data-i18n-placeholder="bookingNotePlaceholder" placeholder="Tell us about the dishes you would like to learn or any special requests."></textarea>
+          <label for="bookingMessageText" data-i18n="bookingNote">
+            Message (optional)
+          </label>
+
+          <textarea
+            id="bookingMessageText"
+            name="message"
+            maxlength="1000"
+            data-i18n-placeholder="bookingNotePlaceholder"
+            placeholder="Tell us about the dishes you would like to learn or any special requests."></textarea>
         </div>
 
-        <button class="button booking-submit" id="bookingSubmit" type="submit" data-i18n="bookingSubmit">
+        <button
+          class="button booking-submit"
+          id="bookingSubmit"
+          type="submit"
+          data-i18n="bookingSubmit">
           Send booking request
         </button>
 
         <p id="bookingMessage" role="status" aria-live="polite"></p>
+
       </form>
     </div>
   </section>
 
   <section class="contact section-wrap" id="contact">
     <div>
-      <p class="eyebrow" data-i18n="letsPlan">LET'S PLAN YOUR EXPERIENCE</p>
-      <h2 data-i18n="contactTitle">Ready to cook in Fes?</h2>
+      <p class="eyebrow" data-i18n="letsPlan">
+        LET'S PLAN YOUR EXPERIENCE
+      </p>
+
+      <h2 data-i18n="contactTitle">
+        Ready to cook in Fes?
+      </h2>
+
       <p data-i18n="contactText">
         Tell Mohamed what you would like to cook, how much time you have, and whether you would like to visit the market.
       </p>
     </div>
 
-    <a class="button whatsapp-button"
-       href="https://wa.me/212639384644"
-       target="_blank"
-       rel="noopener">
+    <a
+      class="button whatsapp-button"
+      href="https://wa.me/212639384644"
+      target="_blank"
+      rel="noopener">
+
       <span>☏</span>
-      <span data-i18n="whatsapp">Contact on WhatsApp</span>
+      <span data-i18n="whatsapp">
+        Contact on WhatsApp
+      </span>
     </a>
   </section>
 
@@ -465,12 +718,18 @@
 <footer>
   <a class="brand footer-brand" href="#home">
     <span class="brand-mark">م</span>
-    <span>Cooking Class <small>with Dar Mohamed</small></span>
+
+    <span>
+      Cooking Class
+      <small>with Dar Mohamed</small>
+    </span>
   </a>
 
   <p>
     Fes, Morocco ·
-    <a href="https://wa.me/212639384644" target="_blank" rel="noopener">+212 639-384644</a>
+    <a href="https://wa.me/212639384644" target="_blank" rel="noopener">
+      +212 639-384644
+    </a>
   </p>
 
   <div class="copyright">
@@ -480,6 +739,34 @@
     </p>
   </div>
 </footer>
+
+<!-- New Year banner language support -->
+<script>
+  (function () {
+    const languageSelect = document.getElementById("language");
+    const message = document.getElementById("dm-newyear-message");
+
+    if (!languageSelect || !message) return;
+
+    const messages = {
+      en: "Celebrate the New Year with an authentic Moroccan cooking experience.",
+      fr: "Célébrez la nouvelle année avec une expérience authentique de cuisine marocaine.",
+      ar: "احتفلوا برأس السنة مع تجربة طبخ مغربية أصيلة."
+    };
+
+    function updateNewYearMessage() {
+      message.textContent =
+        messages[languageSelect.value] || messages.en;
+    }
+
+    updateNewYearMessage();
+
+    languageSelect.addEventListener(
+      "change",
+      updateNewYearMessage
+    );
+  })();
+</script>
 
 <script type="module" src="script.js"></script>
 
