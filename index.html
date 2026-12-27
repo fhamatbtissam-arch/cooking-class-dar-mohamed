@@ -317,7 +317,7 @@
       left: 0;
       top: 35%;
       width: 100%;
-            height: 17%;
+      height: 17%;
       background: linear-gradient(#fff0b8, #c99b43);
       box-shadow: 0 0 4px #fff8;
     }
@@ -345,6 +345,32 @@
       background: var(--confetti);
       box-shadow: inset 1px 1px 2px #fff8, 1px 2px 3px #0002;
       animation: dmConfettiSpin 2.8s linear infinite;
+    }
+
+    /* Keep the falling motion and the 3D spin running together. */
+    .dm-fall.dm-bauble {
+      animation: dmFall var(--duration) linear var(--delay) infinite,
+                 dmSpin 4s ease-in-out infinite alternate;
+    }
+
+    .dm-fall.dm-gift {
+      animation: dmFall var(--duration) linear var(--delay) infinite,
+                 dmGiftSpin 5s ease-in-out infinite alternate;
+    }
+
+    .dm-fall.dm-star {
+      animation: dmFall var(--duration) linear var(--delay) infinite,
+                 dmStarSpin 5s linear infinite;
+    }
+
+    .dm-fall.dm-snow {
+      animation: dmFall var(--duration) linear var(--delay) infinite,
+                 dmSnowSpin 7s linear infinite;
+    }
+
+    .dm-fall.dm-confetti {
+      animation: dmFall var(--duration) linear var(--delay) infinite,
+                 dmConfettiSpin 2.8s linear infinite;
     }
 
     @keyframes dmFall {
@@ -384,19 +410,13 @@
       .dm-fall { filter: drop-shadow(0 3px 3px #0002); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      #dm-newyear-effects { display: none !important; }
-    }
-
   </style>
 </head>
 
 <body>
 
-
 <!-- Decorative New Year layer: visual only, does not block buttons or links -->
 <div id="dm-newyear-effects" aria-hidden="true"></div>
-
 
 <div id="dm-newyear-banner" role="status">
   <span class="dm-newyear-star" aria-hidden="true">✦</span>
@@ -426,7 +446,6 @@
     <span class="brand-name">
       Cooking Class
       <small>with Dar Mohamed</small>
-
     </span>
   </a>
 
@@ -646,7 +665,7 @@
 
   <section class="gallery section-wrap" id="gallery">
     <div class="section-heading">
-            <p class="eyebrow" data-i18n="moments">
+      <p class="eyebrow" data-i18n="moments">
         MOMENTS TO SHARE
       </p>
 
@@ -886,22 +905,21 @@
   })();
 </script>
 
-
 <!-- New Year 2027 falling 3D decorations -->
 <script>
   (function () {
     const layer = document.getElementById("dm-newyear-effects");
-    if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!layer) return;
 
     const pieces = [
       ["dm-bauble", "36px", "7%", "15s", "-2s", "35px"],
       ["dm-gift", "34px", "18%", "18s", "-8s", "-24px"],
       ["dm-star", "30px", "29%", "13s", "-4s", "28px", "✦"],
-      ["dm-snow", "27px", "41%", "16s", "-11s", "-30px"],
+      ["dm-snow", "27px", "41%", "16s", "-11s", "-30px", "❄"],
       ["dm-bauble", "29px", "53%", "17s", "-6s", "25px"],
       ["dm-gift", "31px", "65%", "20s", "-14s", "-28px"],
       ["dm-star", "25px", "76%", "14s", "-9s", "32px", "✧"],
-      ["dm-snow", "32px", "88%", "18s", "-3s", "-25px"],
+      ["dm-snow", "32px", "88%", "18s", "-3s", "-25px", "❄"],
       ["dm-confetti", "18px", "12%", "12s", "-5s", "24px", null, "#d7b56d"],
       ["dm-confetti", "15px", "34%", "14s", "-12s", "-20px", null, "#b72d32"],
       ["dm-confetti", "20px", "59%", "13s", "-7s", "22px", null, "#e9e1c8"],
